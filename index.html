@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cœur Ouvert - Site de rencontre pour célibataires. Rejoignez notre communauté et trouvez l'amour près de chez vous.">
+    <title>Cœur Ouvert – Site de rencontre pour célibataires</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body, html {
+            height: 100%;
+            background: #000;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: #e63946;
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #ff99aa;
+            margin-left: 5px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth a {
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .login {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .login:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .signup {
+            background: white;
+            color: #e63946;
+        }
+        
+        .signup:hover {
+            background: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        /* Section Hero */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding-top: 80px;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 90%;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 10px 0;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .big {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #ff99aa, #e63946);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin: 25px auto;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+        }
+        
+        .highlight {
+            color: #ff99aa;
+            font-weight: bold;
+        }
+        
+        .btn-pay {
+            background: white;
+            color: #e63946;
+            padding: 18px 60px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            margin-top: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-pay:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn-pay i {
+            margin-right: 10px;
+        }
+
+        /* Section Fonctionnalités */
+        .features {
+            background: #f8f9fa;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        
+        .features h2 {
+            font-size: 2.8rem;
+            color: #e63946;
+            margin-bottom: 20px;
+        }
+        
+        .features p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature {
+            padding: 40px 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature i {
+            font-size: 3rem;
+            color: #e63946;
+            margin-bottom: 25px;
+        }
+        
+        .feature h3 {
+            color: #e63946;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .feature p {
+            color: #666;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Section Témoignages */
+        .testimonials {
+            background: linear-gradient(135deg, #e63946, #ff6b7a);
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .testimonials h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .testimonials p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            opacity: 0.9;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .testimonial img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .testimonial h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .testimonial .role {
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .testimonial p {
+            font-size: 1rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        /* Section FAQ */
+        .faq {
+            background: #f8f9fa;
+            padding: 100px 20px;
+        }
+        
+        .faq h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #e63946;
+            margin-bottom: 60px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            background: white;
+            padding: 20px 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+        
+        .faq-answer {
+            background: white;
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-answer p {
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            color: #666;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            padding: 70px 20px 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+        
+        .footer-column h3 {
+            color: #ff99aa;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #bbb;
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #ff99aa;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #e63946;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Message de remerciement */
+        .merci {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(230, 57, 70, 0.95);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 9999;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .merci h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .merci p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .merci button {
+            margin-top: 25px;
+            background: white;
+            color: #e63946;
+            padding: 16px 45px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .merci button:hover {
+            background: #f5f5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 4.5rem;
+            }
+            
+            .big {
+                font-size: 6.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.6rem;
+            }
+            
+            .btn-pay {
+                padding: 20px 70px;
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .big {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .features, .testimonials, .faq {
+                padding: 70px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .auth {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+            
+            .auth a {
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .big {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    Cœur <span>Ouvert</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#temoignages">Témoignages</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </nav>
+                <div class="auth">
+                    <a href="#" class="login">Connexion</a>
+                    <a href="#" class="signup">Inscription</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="content">
+            <h1>Site de rencontre</h1>
+            <div class="big">Cœur ouvert</div>
+            <p>Rejoignez des milliers de célibataires près de chez vous<br>
+               <span class="highlight">3 premières minutes gratuites • Femmes 100 % gratuit</span></p>
+
+            <form id="payment-form">
+                <button type="button" class="btn-pay" id="pay-button">
+                    <i class="fab fa-paypal"></i> Payer 9,90 € / mois
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Pourquoi choisir Cœur Ouvert ?</h2>
+            <p>Découvrez une expérience de rencontre unique et sécurisée conçue pour vous aider à trouver l'amour.</p>
+            
+            <div class="feature-grid">
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Communauté active</h3>
+                    <p>Rencontrez des milliers de célibataires près de chez vous avec nos algorithmes de matching avancés.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Sécurité garantie</h3>
+                    <p>Notre équipe modère tous les profils pour une expérience sécurisée et authentique.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Application mobile</h3>
+                    <p>Restez connecté où que vous soyez avec notre application mobile intuitive et performante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="temoignages">
+        <div class="container">
+            <h2>Ils ont trouvé l'amour</h2>
+            <p>Découvrez les témoignages de nos membres qui ont trouvé le bonheur grâce à Cœur Ouvert.</p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Marie">
+                    <h4>Marie, 29 ans</h4>
+                    <div class="role">A rencontré Jean il y a 6 mois</div>
+                    <p>"Grâce à Cœur Ouvert, j'ai rencontré l'amour de ma vie. L'interface est intuitive et j'ai pu trouver des personnes qui partagent mes centres d'intérêt."</p>
+                </div>
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Thomas">
+                    <h4>Thomas, 35 ans</h4>
+                    <div class="role">A rencontré Sophie il y a 1 an</div>
+                    <p>"En tant qu'homme timide, les rencontres étaient difficiles. Cœur Ouvert m'a permis de faire des rencontres authentiques sans pression."</p>
+                </div>
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Clara">
+                    <h4>Clara, 31 ans</h4>
+                    <div class="role">A rencontré Marc il y a 8 mois</div>
+                    <p>"La modération des profils est excellente. Je me suis sentie en sécurité tout au long de mon expérience. Merci Cœur Ouvert !"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Questions fréquentes</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Comment fonctionne Cœur Ouvert ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Cœur Ouvert utilise un algorithme de matching avancé qui prend en compte vos centres d'intérêt, votre localisation et vos préférences pour vous proposer des profils compatibles. Vous pouvez ensuite discuter avec vos matches et organiser des rencontres.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>L'inscription est-elle vraiment gratuite pour les femmes ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Oui, l'inscription et l'utilisation de toutes les fonctionnalités sont totalement gratuites pour les femmes. Pour les hommes, les 3 premières minutes de conversation sont gratuites, puis un abonnement est nécessaire pour continuer à utiliser la plateforme.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Comment annuler mon abonnement ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Vous pouvez annuler votre abonnement à tout moment depuis votre espace personnel. L'annulation prend effet à la fin de la période de facturation en cours et aucun remboursement n'est possible pour la période déjà payée.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Mes données personnelles sont-elles protégées ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolument. Nous prenons la protection de vos données très au sérieux. Toutes vos informations sont cryptées et nous ne partageons jamais vos données personnelles avec des tiers sans votre consentement explicite.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Cœur Ouvert</h3>
+                    <p>Le site de rencontre qui vous aide à trouver l'amour près de chez vous. Rejoignez notre communauté de célibataires authentiques.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <a href="#accueil">Accueil</a>
+                    <a href="#features">Fonctionnalités</a>
+                    <a href="#temoignages">Témoignages</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Légal</h3>
+                    <a href="#">Conditions d'utilisation</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Cookies</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> contact@coeur-ouvert.fr</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Avenue des Cœurs, 75000 Paris</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Cœur Ouvert - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="merci" id="merci">
+        <h1>Merci !</h1>
+        <p>Votre abonnement est activé ❤️<br>Vous allez être redirigé vers votre espace personnel dans quelques secondes.</p>
+        <button onclick="document.getElementById('merci').style.display='none'">
+            Continuer
+        </button>
+    </div>
+
+    <script>
+        // Simulation de processus de paiement
+        document.getElementById('pay-button').addEventListener('click', function() {
+            // Dans un cas réel, on attendrait la confirmation de PayPal
+            // Pour cette démo, nous affichons le message après un court délai
+            setTimeout(function() {
+                document.getElementById('merci').style.display = 'flex';
+            }, 1500);
+        });
+        
+        // FAQ interactif
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Navigation fluide
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
